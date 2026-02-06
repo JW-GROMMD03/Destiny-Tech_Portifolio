@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Childhood | Michael Destiny</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #dc2626;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light-color);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.8rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 45%;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .timeline-content .year {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary-color);
+            z-index: 1;
+        }
+        
+        .memory-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .memory-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .memory-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .memory-card-content {
+            padding: 1.5rem;
+        }
+        
+        .memory-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+        
+        .memory-card i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .family-section {
+            background-color: #f1f5f9;
+            padding: 4rem 0;
+            border-radius: 10px;
+            margin-top: 3rem;
+        }
+        
+        .family-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .family-text h3 {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .family-values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .value-item {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .value-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .family-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+            
+            .timeline-marker {
+                left: 30px;
+            }
+            
+            .family-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .family-values {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">Michael<span>Destiny</span></div>
+                    <div class="tagline">Software Engineer | Cybersecurity Specialist | AI Researcher</div>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="childhood.html" class="active">Childhood</a></li>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="skills.html">Skills</a></li>
+                        <li><a href="aspirations.html">Aspirations</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Childhood Journey</h1>
+            <p>The foundation of curiosity, resilience, and passion for technology</p>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Timeline of Early Years</h2>
+                <p>Key moments that shaped my interest in technology and problem-solving</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="year">2005-2010</span>
+                        <h3>Early Curiosity</h3>
+                        <p>My fascination with technology began when my uncle gave me his old desktop computer. I spent hours exploring the operating system, installing software, and playing educational games. By age 8, I was already trying to understand how computer programs worked.</p>
+                        <p><i class="fas fa-lightbulb"></i> <strong>Key Memory:</strong> Taking apart a broken radio and trying to fix it, sparking my interest in how electronic devices function.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="year">2011-2014</span>
+                        <h3>First Steps in Programming</h3>
+                        <p>Discovered HTML and CSS through online tutorials. Built my first website - a simple page about my favorite football teams. Started learning BASIC programming and created simple text-based games.</p>
+                        <p><i class="fas fa-code"></i> <strong>Key Memory:</strong> Staying up all night to complete my first multi-page website, feeling immense pride when it finally worked perfectly.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="year">2015-2017</span>
+                        <h3>Cybersecurity Discovery</h3>
+                        <p>Watched a documentary about ethical hackers and became fascinated with cybersecurity. Started learning about network security, encryption, and began practicing on ethical hacking platforms. This period solidified my interest in protecting digital systems.</p>
+                        <p><i class="fas fa-shield-alt"></i> <strong>Key Memory:</strong> Successfully completing my first Capture The Flag (CTF) challenge, which felt like solving an exciting puzzle.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="year">2018-2020</span>
+                        <h3>High School & Technical Growth</h3>
+                        <p>Joined the computer science club and started learning Python seriously. Built my first full-stack application - a study planner for classmates. Developed interest in data analysis after working on a school project about sports statistics.</p>
+                        <p><i class="fas fa-chart-line"></i> <strong>Key Memory:</strong> Winning the school science fair with a project that analyzed football match data to predict outcomes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family & Values Section -->
+    <section class="family-section">
+        <div class="container">
+            <div class="family-content">
+                <div class="family-text">
+                    <h3>Family & Core Values</h3>
+                    <p>I grew up in a supportive family that encouraged curiosity and perseverance. My parents, both in education and business, taught me the importance of continuous learning and ethical responsibility.</p>
+                    <p>They supported my early tech experiments, even when I accidentally formatted our family computer while trying to install Linux!</p>
+                    
+                    <div class="family-values">
+                        <div class="value-item">
+                            <h4>Curiosity</h4>
+                            <p>Always asking "how does this work?" and exploring new technologies.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Resilience</h4>
+                            <p>Learning from failures and persisting through challenging problems.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Ethics</h4>
+                            <p>Using technology responsibly and protecting others' digital security.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Collaboration</h4>
+                            <p>Working with others to build better solutions than I could alone.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="family-image">
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Family and Learning">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formative Memories -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Formative Memories</h2>
+                <p>Experiences that significantly influenced my path to technology</p>
+            </div>
+            
+            <div class="memory-cards">
+                <div class="memory-card">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="First Computer">
+                    <div class="memory-card-content">
+                        <h3>My First Computer</h3>
+                        <p>The old desktop computer that started it all. I learned about hardware by upgrading its components and about software by experimenting with different operating systems.</p>
+                        <p><i class="fas fa-microchip"></i> This experience taught me that technology isn't magic - it's built on understandable principles.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Coding Community">
+                    <div class="memory-card-content">
+                        <h3>Online Coding Community</h3>
+                        <p>Discovering programming forums and communities where I could ask questions and learn from experienced developers was transformative. The generosity of strangers helping me debug code taught me the collaborative spirit of tech.</p>
+                        <p><i class="fas fa-users"></i> This inspired me to always help other beginners when I gained more experience.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="First Hackathon">
+                    <div class="memory-card-content">
+                        <h3>First Local Hackathon</h3>
+                        <p>Participating in a 24-hour coding competition with friends. We built a simple budgeting app for students. We didn't win, but the experience of building something from scratch under time pressure was invaluable.</p>
+                        <p><i class="fas fa-trophy"></i> Learned that the process matters more than the prize.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="education.html" class="btn">Continue to My Education Journey →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">Michael<span>Destiny</span></div>
+                    <p>From childhood curiosity to technical expertise - my journey in technology.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/JW-GROMMD03" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://wa.me/254703250550" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li><a href="index.html" style="color: #cbd5e1;">Home</a></li>
+                        <li><a href="childhood.html" style="color: #cbd5e1;">Childhood</a></li>
+                        <li><a href="education.html" style="color: #cbd5e1;">Education</a></li>
+                        <li><a href="skills.html" style="color: #cbd5e1;">Skills</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Childhood Lessons</h3>
+                    <p>The foundation of my technical journey was built on curiosity, persistence, and the belief that technology should serve and protect people.</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-quote-left"></i> Every expert was once a beginner who didn't give up.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Michael Destiny. All rights reserved. | WhatsApp: +254 703 250 550</p>
+                <p style="margin-top: 0.5rem;">GitHub: <a href="https://github.com/JW-GROMMD03" style="color: #60a5fa;">JW-GROMMD03</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close menu when clicking a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+        
+        // Add animation to timeline items on scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Apply animation to timeline content
+        document.querySelectorAll('.timeline-content').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

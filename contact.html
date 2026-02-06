@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Michael Destiny</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #dc2626;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light-color);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.8rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-tagline {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-info h2 {
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon {
+            background-color: #e0f2fe;
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-details p {
+            color: #64748b;
+        }
+        
+        .contact-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-details a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        
+        .social-contact {
+            margin-top: 3rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: #f1f5f9;
+            color: var(--dark-color);
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-form h2 {
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .availability {
+            background-color: #f1f5f9;
+            padding: 3rem;
+            border-radius: 10px;
+            margin-top: 3rem;
+        }
+        
+        .availability h3 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .availability-item {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .availability-item i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .availability-item h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .collaboration {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .collaboration-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .collaboration-content h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .collaboration-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .collab-type {
+            background-color: #f8fafc;
+            padding: 2rem;
+            border-radius: 10px;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .collab-type:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .collab-type i {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .collab-type h4 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .whatsapp-highlight {
+            background-color: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        
+        .whatsapp-highlight i {
+            margin-right: 0.8rem;
+        }
+        
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">Michael<span>Destiny</span></div>
+                    <div class="tagline">Software Engineer | Cybersecurity Specialist | AI Researcher</div>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="childhood.html">Childhood</a></li>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="skills.html">Skills</a></li>
+                        <li><a href="aspirations.html">Aspirations</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Let's Connect & Collaborate</h1>
+            <p>I'm always open to discussing new opportunities, research collaborations, or interesting conversations about technology and innovation</p>
+            <div class="contact-tagline">Fastest Response: WhatsApp or Email</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h2>Contact Information</h2>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone & WhatsApp</h4>
+                            <p><a href="tel:+254703250550">+254 703 250 550</a></p>
+                            <p>Available for calls: Mon-Fri, 9AM-6PM EAT</p>
+                            <a href="https://wa.me/254703250550" target="_blank" class="whatsapp-highlight">
+                                <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Address</h4>
+                            <p><a href="mailto:michael.destiny@email.com">michael.destiny@email.com</a></p>
+                            <p>Primary contact for professional inquiries</p>
+                            <p><a href="mailto:destiny.research@email.com">destiny.research@email.com</a></p>
+                            <p>For research collaborations and academic discussions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>University Address</h4>
+                            <p>Kirinyaga University</p>
+                            <p>Software Engineering Department</p>
+                            <p>P.O. Box 143, Kerugoya</p>
+                            <p>Kirinyaga County, Kenya</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Nairobi, Kenya</p>
+                            <p>Available for remote work and collaborations worldwide</p>
+                            <p>Time Zone: East Africa Time (GMT+3)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <h4>Connect on Social Media</h4>
+                        <div class="social-links">
+                            <a href="https://github.com/JW-GROMMD03" target="_blank" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/michaeldestiny" target="_blank" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://twitter.com/michaeldestiny" target="_blank" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://t.me/michaeldestiny" target="_blank" title="Telegram">
+                                <i class="fab fa-telegram-plane"></i>
+                            </a>
+                            <a href="https://medium.com/@michaeldestiny" target="_blank" title="Medium">
+                                <i class="fab fa-medium-m"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2>Send Me a Message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">Inquiry Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="project">Project Collaboration</option>
+                                <option value="research">Research Partnership</option>
+                                <option value="internship">Internship Opportunity</option>
+                                <option value="freelance">Freelance Work</option>
+                                <option value="mentorship">Mentorship Request</option>
+                                <option value="speaking">Speaking Engagement</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability -->
+    <section class="section" style="background-color: #f1f5f9;">
+        <div class="container">
+            <div class="availability">
+                <h3>My Availability & Response Time</h3>
+                <p style="text-align: center; color: #64748b; max-width: 700px; margin: 0 auto;">As a full-time student, I balance academics with projects and research. Here's when you can expect responses:</p>
+                
+                <div class="availability-grid">
+                    <div class="availability-item">
+                        <i class="fas fa-bolt"></i>
+                        <h4>WhatsApp</h4>
+                        <p>Response within 2-4 hours during active hours</p>
+                    </div>
+                    
+                    <div class="availability-item">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>Response within 24 hours on weekdays</p>
+                    </div>
+                    
+                    <div class="availability-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>Meeting Requests</h4>
+                        <p>Available for virtual meetings on weekends and weekday evenings</p>
+                    </div>
+                    
+                    <div class="availability-item">
+                        <i class="fas fa-code"></i>
+                        <h4>Project Discussions</h4>
+                        <p>Best scheduled in advance via email</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration Opportunities -->
+    <section class="collaboration">
+        <div class="container">
+            <div class="collaboration-content">
+                <h2>Areas for Collaboration</h2>
+                <p>I'm particularly interested in collaborating on projects and research in these areas:</p>
+                
+                <div class="collaboration-types">
+                    <div class="collab-type">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Cybersecurity Research</h4>
+                        <p>Vulnerability analysis, pentesting methodologies, security tool development</p>
+                    </div>
+                    
+                    <div class="collab-type">
+                        <i class="fas fa-robot"></i>
+                        <h4>AI & Data Pipelines</h4>
+                        <p>Optimizing ML workflows, data engineering solutions, AI research</p>
+                    </div>
+                    
+                    <div class="collab-type">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h4>Fintech Innovation</h4>
+                        <p>Secure payment systems, blockchain applications, financial technology</p>
+                    </div>
+                    
+                    <div class="collab-type">
+                        <i class="fas fa-code"></i>
+                        <h4>Open Source Projects</h4>
+                        <p>Contributing to or co-developing security tools and libraries</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem;">
+                    <h3>GitHub Portfolio</h3>
+                    <p>Check out my projects and contributions on GitHub:</p>
+                    <a href="https://github.com/JW-GROMMD03" target="_blank" style="display: inline-flex; align-items: center; background-color: var(--dark-color); color: white; padding: 1rem 2rem; border-radius: 30px; text-decoration: none; margin-top: 1rem; transition: var(--transition);">
+                        <i class="fab fa-github" style="margin-right: 0.8rem; font-size: 1.5rem;"></i>
+                        <span>Visit GitHub: JW-GROMMD03</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">Michael<span>Destiny</span></div>
+                    <p>Software Engineering student passionate about secure systems and innovative technology solutions.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/JW-GROMMD03" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://wa.me/254703250550" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <p><i class="fas fa-phone"></i> +254 703 250 550</p>
+                    <p><i class="fas fa-envelope"></i> michael.destiny@email.com</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp preferred for quick responses</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya (GMT+3)</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Current Status</h3>
+                    <p>Second-year Software Engineering student at Kirinyaga University actively seeking research collaborations, internship opportunities, and interesting project work in cybersecurity, data engineering, and fintech.</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-calendar-check"></i> Available for remote collaborations worldwide</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Michael Destiny. All rights reserved. | WhatsApp: +254 703 250 550</p>
+                <p style="margin-top: 0.5rem;">GitHub: <a href="https://github.com/JW-GROMMD03" style="color: #60a5fa;">JW-GROMMD03</a> | Email: michael.destiny@email.com</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">This website is part of my personal portfolio project. All code is available on GitHub.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close menu when clicking a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+        
+        // Form submission handling
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const category = document.getElementById('category').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll show a success message and reset the form
+            alert(`Thank you, ${name}! Your message has been sent successfully. I'll respond to you at ${email} within 24 hours.`);
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Add animation to contact items
+        const contactItems = document.querySelectorAll('.contact-item, .collab-type');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        contactItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+        
+        // WhatsApp button animation
+        const whatsappBtn = document.querySelector('.whatsapp-highlight');
+        if (whatsappBtn) {
+            whatsappBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            whatsappBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        }
+    </script>
+</body>
+</html>

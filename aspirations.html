@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Aspirations | Michael Destiny</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #dc2626;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --future-color: #8b5cf6;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light-color);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.8rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .future-tagline {
+            background-color: var(--future-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        .timeline-roadmap {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .timeline-roadmap::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--future-color);
+            border-radius: 2px;
+        }
+        
+        .roadmap-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .roadmap-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .roadmap-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 45%;
+            position: relative;
+            transition: var(--transition);
+            border-top: 5px solid var(--future-color);
+        }
+        
+        .roadmap-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .roadmap-item:nth-child(odd) .roadmap-content {
+            margin-left: auto;
+        }
+        
+        .roadmap-item:nth-child(even) .roadmap-content {
+            margin-right: auto;
+        }
+        
+        .roadmap-year {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--future-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            z-index: 1;
+            white-space: nowrap;
+        }
+        
+        .roadmap-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--future-color);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--future-color);
+            z-index: 1;
+        }
+        
+        .roadmap-content h3 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .roadmap-content ul {
+            padding-left: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .roadmap-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .goal-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .goal-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .goal-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .goal-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .vision-section {
+            background-color: #f1f5f9;
+            padding: 5rem 0;
+        }
+        
+        .vision-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .vision-content h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+        }
+        
+        .vision-statement {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .vision-statement p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #475569;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: var(--primary-color);
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-left: 4px solid var(--future-color);
+            background-color: #f8fafc;
+        }
+        
+        .research-section {
+            padding: 5rem 0;
+        }
+        
+        .research-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .research-area {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .research-area:hover {
+            transform: translateY(-5px);
+        }
+        
+        .research-area h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .research-area h4 i {
+            margin-right: 0.8rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 992px) {
+            .timeline-roadmap::before {
+                left: 30px;
+            }
+            
+            .roadmap-item {
+                flex-direction: row !important;
+            }
+            
+            .roadmap-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+            
+            .roadmap-year {
+                left: 30px;
+                transform: none;
+            }
+            
+            .roadmap-marker {
+                left: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">Michael<span>Destiny</span></div>
+                    <div class="tagline">Software Engineer | Cybersecurity Specialist | AI Researcher</div>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="childhood.html">Childhood</a></li>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="skills.html">Skills</a></li>
+                        <li><a href="aspirations.html" class="active">Aspirations</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Future Aspirations</h1>
+            <p>Vision, goals, and roadmap for creating impact through technology and innovation</p>
+            <div class="future-tagline">Building Secure & Intelligent Systems for Tomorrow</div>
+        </div>
+    </section>
+
+    <!-- Career Roadmap -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Career Roadmap</h2>
+                <p>My strategic plan for professional growth and impact in the tech industry</p>
+            </div>
+            
+            <div class="timeline-roadmap">
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-year">2023 - 2024</div>
+                    <div class="roadmap-content">
+                        <h3>University & Skill Development</h3>
+                        <p>Complete second year at Kirinyaga University with excellence while building specialized expertise in cybersecurity and data engineering.</p>
+                        <ul>
+                            <li>Complete CompTIA Security+ certification</li>
+                            <li>Publish research paper on AI data pipeline optimization</li>
+                            <li>Secure cybersecurity internship</li>
+                            <li>Develop and launch open-source pentesting tool</li>
+                            <li>Contribute to 3+ major open-source projects</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-year">2025 - 2026</div>
+                    <div class="roadmap-content">
+                        <h3>Graduation & Professional Entry</h3>
+                        <p>Graduate with honors and begin professional career while pursuing advanced certifications and specializations.</p>
+                        <ul>
+                            <li>Graduate with BSc in Software Engineering</li>
+                            <li>Begin role as Cybersecurity Analyst or Backend Developer</li>
+                            <li>Complete Certified Ethical Hacker (CEH) certification</li>
+                            <li>Develop fintech security prototype</li>
+                            <li>Begin Master's degree application process</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-year">2027 - 2029</div>
+                    <div class="roadmap-content">
+                        <h3>Specialization & Leadership</h3>
+                        <p>Advance to senior technical roles with focus on security architecture and data engineering leadership.</p>
+                        <ul>
+                            <li>Become Senior Security Engineer or Data Engineer</li>
+                            <li>Complete Master's degree in Cybersecurity or Data Science</li>
+                            <li>Lead security implementation for fintech company</li>
+                            <li>Mentor junior developers and security professionals</li>
+                            <li>Speak at 2+ tech conferences annually</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-year">2030+</div>
+                    <div class="roadmap-content">
+                        <h3>Entrepreneurship & Impact</h3>
+                        <p>Transition to entrepreneurship and create technology solutions with significant social impact.</p>
+                        <ul>
+                            <li>Found cybersecurity or fintech startup</li>
+                            <li>Develop innovative security solutions for African markets</li>
+                            <li>Establish tech scholarship program</li>
+                            <li>Become industry thought leader in African tech security</li>
+                            <li>Consult for governments on cybersecurity policy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Goals -->
+    <section class="vision-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Core Life Goals</h2>
+                <p>The fundamental objectives that guide my personal and professional journey</p>
+            </div>
+            
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersecurity Impact</h3>
+                    <p>Develop affordable security solutions for African businesses and create educational resources to improve regional cybersecurity awareness and capabilities.</p>
+                </div>
+                
+                <div class="goal-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Innovation</h3>
+                    <p>Build efficient AI data pipelines optimized for resource-constrained environments and contribute to ethical AI development frameworks.</p>
+                </div>
+                
+                <div class="goal-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Fintech Revolution</h3>
+                    <p>Create secure, accessible financial technology solutions that empower underserved communities and promote financial inclusion across Africa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Vision -->
+    <section class="section">
+        <div class="container">
+            <div class="vision-content">
+                <h2>Personal Vision Statement</h2>
+                <p>My guiding philosophy for the impact I want to create through technology</p>
+                
+                <div class="vision-statement">
+                    <p>"I envision a future where technology serves as an equalizer rather than a divider—where robust cybersecurity is accessible to all businesses, where AI augments human potential ethically, and where fintech innovations create genuine financial freedom.</p>
+                    
+                    <p>My mission is to build secure, intelligent systems that solve real African challenges while contributing to global technological advancement. I believe that the next decade of African tech innovation will redefine global standards, and I'm committed to being at the forefront of that transformation."</p>
+                    
+                    <div class="quote">
+                        "The most secure systems are those built with empathy for the user and awareness of the adversary. True innovation happens at the intersection of security, intelligence, and accessibility."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Aspirations -->
+    <section class="research-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Research & Innovation Focus Areas</h2>
+                <p>Specific technical domains where I plan to contribute new knowledge and solutions</p>
+            </div>
+            
+            <div class="research-areas">
+                <div class="research-area">
+                    <h4><i class="fas fa-project-diagram"></i> AI Data Pipeline Optimization</h4>
+                    <p>Researching methods to reduce computational requirements for machine learning workflows in environments with limited resources, focusing on parallel processing and efficient data chunking techniques.</p>
+                </div>
+                
+                <div class="research-area">
+                    <h4><i class="fas fa-user-secret"></i> Behavioral Biometrics for Authentication</h4>
+                    <p>Exploring how user behavior patterns (typing rhythm, mouse movements) can enhance multi-factor authentication systems for fintech applications while maintaining privacy.</p>
+                </div>
+                
+                <div class="research-area">
+                    <h4><i class="fas fa-link"></i> Blockchain Security Protocols</h4>
+                    <p>Investigating novel security approaches for blockchain implementations, particularly focusing on smart contract vulnerabilities and consensus mechanism attacks.</p>
+                </div>
+                
+                <div class="research-area">
+                    <h4><i class="fas fa-mobile-alt"></i> Mobile Payment Security</h4>
+                    <p>Developing enhanced security frameworks for mobile payment systems in emerging markets, addressing unique threat models in these environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy & Impact -->
+    <section class="vision-section">
+        <div class="container">
+            <div class="vision-content">
+                <h2>Desired Legacy & Impact</h2>
+                <p>How I hope to be remembered and the change I want to create</p>
+                
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Education & Mentorship</h3>
+                        <p>Establish a scholarship program for aspiring cybersecurity professionals from underserved communities and create open educational resources.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <i class="fas fa-code"></i>
+                        <h3>Open Source Contributions</h3>
+                        <p>Build and maintain open-source security tools specifically designed for African business contexts and contribute to major security projects.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <i class="fas fa-globe-africa"></i>
+                        <h3>African Tech Advancement</h3>
+                        <p>Help position Africa as a leader in secure fintech innovation and contribute to policy frameworks that support technological growth.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="contact.html" class="btn">Connect With Me To Collaborate →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">Michael<span>Destiny</span></div>
+                    <p>Building the future of secure, intelligent technology with purpose and vision.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/JW-GROMMD03" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://wa.me/254703250550" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Aspiration Summary</h3>
+                    <p>Cybersecurity entrepreneur, AI researcher, and fintech innovator focused on creating secure, accessible technology solutions for African and global markets.</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-bullseye"></i> Current Focus: Completing university, security certifications, and research publications.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Vision for African Tech</h3>
+                    <p>"Africa doesn't just need technology consumers—we need technology creators. My aspiration is to contribute to an ecosystem where African developers build world-class security solutions for global challenges."</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Michael Destiny. All rights reserved. | WhatsApp: +254 703 250 550</p>
+                <p style="margin-top: 0.5rem;">GitHub: <a href="https://github.com/JW-GROMMD03" style="color: #60a5fa;">JW-GROMMD03</a> | Let's build the future together</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close menu when clicking a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+        
+        // Animation for roadmap items
+        const roadmapItems = document.querySelectorAll('.roadmap-content');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        roadmapItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+        
+        // Add year animation
+        const roadmapYears = document.querySelectorAll('.roadmap-year');
+        roadmapYears.forEach(year => {
+            year.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1)';
+            });
+            
+            year.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

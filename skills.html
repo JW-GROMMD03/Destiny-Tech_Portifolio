@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills | Michael Destiny</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #dc2626;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --cyber-color: #10b981;
+            --ai-color: #8b5cf6;
+            --fintech-color: #f59e0b;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light-color);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.8rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .skills-highlight {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-tag {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        .skill-tag.cyber {
+            background-color: var(--cyber-color);
+        }
+        
+        .skill-tag.ai {
+            background-color: var(--ai-color);
+        }
+        
+        .skill-tag.fintech {
+            background-color: var(--fintech-color);
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        .skills-category {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .skills-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .category-header i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-right: 1.5rem;
+        }
+        
+        .category-header h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-item {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .skill-item:hover {
+            background-color: #e0f2fe;
+            transform: translateX(5px);
+        }
+        
+        .skill-item.cyber {
+            border-left-color: var(--cyber-color);
+        }
+        
+        .skill-item.ai {
+            border-left-color: var(--ai-color);
+        }
+        
+        .skill-item.fintech {
+            border-left-color: var(--fintech-color);
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .skill-level {
+            display: flex;
+            align-items: center;
+            margin-top: 0.8rem;
+        }
+        
+        .skill-bar {
+            flex-grow: 1;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+        }
+        
+        .skill-progress.cyber {
+            background-color: var(--cyber-color);
+        }
+        
+        .skill-progress.ai {
+            background-color: var(--ai-color);
+        }
+        
+        .skill-progress.fintech {
+            background-color: var(--fintech-color);
+        }
+        
+        .skill-percentage {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .projects-showcase {
+            background-color: #f1f5f9;
+            padding: 4rem 0;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background-color: #e2e8f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .hobbies-section {
+            padding: 4rem 0;
+        }
+        
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .hobby-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .hobby-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hobby-card h4 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .category-header i {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">Michael<span>Destiny</span></div>
+                    <div class="tagline">Software Engineer | Cybersecurity Specialist | AI Researcher</div>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="childhood.html">Childhood</a></li>
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="skills.html" class="active">Skills</a></li>
+                        <li><a href="aspirations.html">Aspirations</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Technical & Creative Skills</h1>
+            <p>A diverse skill set spanning cybersecurity, software development, data engineering, and fintech innovation</p>
+            
+            <div class="skills-highlight">
+                <div class="skill-tag cyber">Cybersecurity</div>
+                <div class="skill-tag">Python Backend</div>
+                <div class="skill-tag">Data Engineering</div>
+                <div class="skill-tag ai">AI Research</div>
+                <div class="skill-tag fintech">Fintech</div>
+                <div class="skill-tag">Pentesting</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cybersecurity Skills -->
+    <section class="section">
+        <div class="container">
+            <div class="skills-category">
+                <div class="category-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersecurity & Pentesting</h3>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-item cyber">
+                        <div class="skill-name">Network Security</div>
+                        <p>Firewall configuration, intrusion detection, VPN setup, and network monitoring.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress cyber" style="width: 85%;"></div>
+                            </div>
+                            <div class="skill-percentage">85%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item cyber">
+                        <div class="skill-name">Ethical Hacking</div>
+                        <p>Vulnerability assessment, penetration testing, and security auditing methodologies.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress cyber" style="width: 80%;"></div>
+                            </div>
+                            <div class="skill-percentage">80%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item cyber">
+                        <div class="skill-name">Cryptography</div>
+                        <p>Encryption algorithms, digital signatures, SSL/TLS implementation, and key management.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress cyber" style="width: 75%;"></div>
+                            </div>
+                            <div class="skill-percentage">75%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item cyber">
+                        <div class="skill-name">Security Tools</div>
+                        <p>Wireshark, Metasploit, Nmap, Burp Suite, Kali Linux, and various forensic tools.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress cyber" style="width: 90%;"></div>
+                            </div>
+                            <div class="skill-percentage">90%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Software Development Skills -->
+            <div class="skills-category">
+                <div class="category-header">
+                    <i class="fas fa-code"></i>
+                    <h3>Software Development</h3>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-name">Python Backend</div>
+                        <p>Django, Flask, REST APIs, database integration, and asynchronous programming.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%;"></div>
+                            </div>
+                            <div class="skill-percentage">95%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">Web Development</div>
+                        <p>HTML5, CSS3, JavaScript, React, and responsive design principles.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%;"></div>
+                            </div>
+                            <div class="skill-percentage">90%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">C Programming</div>
+                        <p>System programming, memory management, algorithms, and embedded systems basics.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                            <div class="skill-percentage">85%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-name">Database Management</div>
+                        <p>SQL, PostgreSQL, MySQL, database design, optimization, and administration.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%;"></div>
+                            </div>
+                            <div class="skill-percentage">88%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data & AI Skills -->
+            <div class="skills-category">
+                <div class="category-header">
+                    <i class="fas fa-database"></i>
+                    <h3>Data Engineering & AI Research</h3>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-item ai">
+                        <div class="skill-name">Data Pipelines</div>
+                        <p>ETL processes, data warehousing, Apache Airflow, and pipeline optimization.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress ai" style="width: 82%;"></div>
+                            </div>
+                            <div class="skill-percentage">82%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item ai">
+                        <div class="skill-name">Machine Learning</div>
+                        <p>Scikit-learn, TensorFlow basics, model training, and evaluation metrics.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress ai" style="width: 78%;"></div>
+                            </div>
+                            <div class="skill-percentage">78%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item ai">
+                        <div class="skill-name">Data Analysis</div>
+                        <p>Pandas, NumPy, data visualization, statistical analysis, and reporting.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress ai" style="width: 90%;"></div>
+                            </div>
+                            <div class="skill-percentage">90%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item ai">
+                        <div class="skill-name">Big Data Tools</div>
+                        <p>Apache Spark basics, Hadoop ecosystem, and distributed computing concepts.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress ai" style="width: 70%;"></div>
+                            </div>
+                            <div class="skill-percentage">70%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fintech Skills -->
+            <div class="skills-category">
+                <div class="category-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Fintech & Business Technology</h3>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-item fintech">
+                        <div class="skill-name">Payment Systems</div>
+                        <p>Payment gateway integration, transaction security, and digital wallet technologies.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress fintech" style="width: 80%;"></div>
+                            </div>
+                            <div class="skill-percentage">80%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item fintech">
+                        <div class="skill-name">Blockchain Basics</div>
+                        <p>Smart contracts, cryptocurrency fundamentals, and blockchain security principles.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress fintech" style="width: 75%;"></div>
+                            </div>
+                            <div class="skill-percentage">75%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item fintech">
+                        <div class="skill-name">Financial Data Analysis</div>
+                        <p>Risk assessment, fraud detection algorithms, and financial modeling techniques.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress fintech" style="width: 85%;"></div>
+                            </div>
+                            <div class="skill-percentage">85%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item fintech">
+                        <div class="skill-name">Regulatory Compliance</div>
+                        <p>Understanding of financial regulations, KYC processes, and compliance requirements.</p>
+                        <div class="skill-level">
+                            <div class="skill-bar">
+                                <div class="skill-progress fintech" style="width: 70%;"></div>
+                            </div>
+                            <div class="skill-percentage">70%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="projects-showcase">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recent Projects</h2>
+                <p>Practical applications of my skills in real-world projects</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Secure Payment Gateway">
+                    </div>
+                    <div class="project-content">
+                        <h3>Secure Payment Gateway</h3>
+                        <p>A fintech solution with built-in fraud detection using machine learning algorithms to identify suspicious transactions in real-time.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">Machine Learning</span>
+                            <span class="tech-tag">Cybersecurity</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Network Vulnerability Scanner">
+                    </div>
+                    <div class="project-content">
+                        <h3>Network Vulnerability Scanner</h3>
+                        <p>Python-based tool that scans networks for security vulnerabilities and generates detailed reports with remediation suggestions.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Networking</span>
+                            <span class="tech-tag">Security</span>
+                            <span class="tech-tag">Multithreading</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="AI Data Pipeline">
+                    </div>
+                    <div class="project-content">
+                        <h3>Optimized AI Data Pipeline</h3>
+                        <p>Data pipeline for machine learning workflows that reduces processing time by 40% through parallel processing and efficient data chunking.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Apache Airflow</span>
+                            <span class="tech-tag">Data Engineering</span>
+                            <span class="tech-tag">Optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="hobbies-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Beyond Technical Skills</h2>
+                <p>Hobbies and interests that complement my technical work</p>
+            </div>
+            
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h4>Competitive Gaming</h4>
+                    <p>eFootball and PUBG enthusiast. Gaming develops strategic thinking, quick decision-making, and teamwork skills.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-search"></i>
+                    <h4>Technical Research</h4>
+                    <p>Constantly researching emerging technologies, security vulnerabilities, and AI advancements.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-film"></i>
+                    <h4>Movie Analysis</h4>
+                    <p>Enjoy analyzing tech thrillers and sci-fi movies for their portrayal of future technologies and security scenarios.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-football-ball"></i>
+                    <h4>Football Strategy</h4>
+                    <p>Analyzing game strategies and player statistics, drawing parallels between team coordination and collaborative coding.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="aspirations.html" class="btn">Explore My Future Aspirations →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">Michael<span>Destiny</span></div>
+                    <p>Full-stack developer specializing in secure systems, data engineering, and fintech innovation.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/JW-GROMMD03" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://wa.me/254703250550" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Core Competencies</h3>
+                    <p>Cybersecurity, Python Backend Development, Data Engineering, AI Research, Fintech Applications</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-tools"></i> Tools: Django, React, PostgreSQL, Docker, Git, Security Tools</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Skill Philosophy</h3>
+                    <p>"Technical skills open doors, but curiosity and continuous learning build the house. The most valuable skill is the ability to learn new skills rapidly in our ever-changing tech landscape."</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Michael Destiny. All rights reserved. | WhatsApp: +254 703 250 550</p>
+                <p style="margin-top: 0.5rem;">GitHub: <a href="https://github.com/JW-GROMMD03" style="color: #60a5fa;">JW-GROMMD03</a> | Portfolio: All code available on GitHub</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close menu when clicking a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+        
+        // Animate skill bars on scroll
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        const animateSkillBars = () => {
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = width;
+                }, 300);
+            });
+        };
+        
+        // Observe when skills section comes into view
+        const skillsSection = document.querySelector('.skills-category');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateSkillBars();
+                observer.unobserve(skillsSection);
+            }
+        }, { threshold: 0.2 });
+        
+        if (skillsSection) {
+            observer.observe(skillsSection);
+        }
+        
+        // Add hover effect to skill items
+        const skillItems = document.querySelectorAll('.skill-item');
+        skillItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
